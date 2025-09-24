@@ -8,8 +8,9 @@ env:
 
 jobs:
   build_halide:
-    name: build_halide-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
-    runs-on: ${{matrix.host_os}}
+    name: 
+      build_halide-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
+    runs-on: puzl-ubuntu-latest
     env:
       CC: ${{matrix.cc}}
       CXX: ${{matrix.cxx}}
@@ -44,7 +45,8 @@ jobs:
           mkdir -p ${THIRDPARTY_DIR} && cd ${THIRDPARTY_DIR}
           wget https://github.com/halide/Halide/archive/v10.0.0.zip
           unzip -o v10.0.0.zip
-      - name: Build Halide-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
+      - name: Build 
+          Halide-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
         working-directory: ${{ github.workspace }}/3rdparty
         run: |
           mkdir -p ${HALIDE_BUILD_DIR} && cd ${HALIDE_BUILD_DIR}
@@ -61,8 +63,9 @@ jobs:
 
   build_all:
     needs: build_halide
-    name: build_all-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
-    runs-on: ${{matrix.host_os}}
+    name: 
+      build_all-${{matrix.target_os}}-${{matrix.target_arch}}-${{matrix.target_bits}}
+    runs-on: puzl-ubuntu-latest
     env:
       BUILD_DIR: ${{github.workspace}}/build
       HALIDE_DISTRIB_DIR: ${{github.workspace}}/3rdparty/Halide
@@ -96,7 +99,8 @@ jobs:
           ls -lha ${{github.workspace}}/3rdparty
           ls -lha ${HALIDE_DISTRIB_DIR}
       - name: Install Dependencies
-        run: sudo apt update && sudo apt install -y libtiff-dev libraw-dev libpng-dev libjpeg-dev zlib1g-dev
+        run: sudo apt update && sudo apt install -y libtiff-dev libraw-dev 
+          libpng-dev libjpeg-dev zlib1g-dev
 
       - name: Configure CMake
         shell: bash
